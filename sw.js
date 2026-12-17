@@ -1,5 +1,5 @@
 /* Guía psicoeducativa: funcionamiento sin conexión */
-const CACHE = 'guia-psicoeducativa-v8';
+const CACHE = 'guia-psicoeducativa-v9';
 const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png'];
 
 self.addEventListener('install', e => {

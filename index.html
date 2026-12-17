@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://joseltn-web.github.io/guia-psicoeducativa/">
 <meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://guiapsicoeducativa.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
 <style>
 :root{
   /* Colores vivos inspirados en la foto principal */
@@ -925,6 +926,33 @@ function compartir(){
   }
 }
 
+
+/* ---------- Estadísticas de uso (GoatCounter, anónimas) ---------- */
+const gcCola=[]; let gcIntentos=0;
+function contar(path,title){
+  if(location.protocol==='file:') return;
+  gcCola.push({path:path,title:title}); vaciarGC();
+}
+function vaciarGC(){
+  if(window.goatcounter&&window.goatcounter.count){
+    while(gcCola.length){ try{window.goatcounter.count(gcCola.shift());}catch(e){} }
+  }else if(gcIntentos<40&&!vaciarGC.t){
+    gcIntentos++; vaciarGC.t=setTimeout(()=>{vaciarGC.t=null;vaciarGC();},500);
+  }
+}
+function registrarVisita(p){
+  try{
+    if(p[0]==='g'){
+      const g=todos.find(x=>x.id===p[1]); if(!g) return;
+      const i=parseInt(p[2]||'0',10), s=g.sub[i]||g.sub[0];
+      contar('/'+g.id+(g.sub.length>1?'/'+i:''), g.nombre+(s.n?' · '+s.n:''));
+    }else if(p[0]==='f'){
+      const g=todos.find(x=>x.id===p[1]); const clave=p.slice(3).join('/'); const f=FICHAS[clave];
+      if(!g||!f) return;
+      contar('/'+g.id+'/'+clave, g.nombre+' · '+f.titulo);
+    }else contar('/','Inicio');
+  }catch(e){}
+}
 /* ---------- Navegación ---------- */
 function render(){
   const h=decodeURIComponent(location.hash.replace(/^#/,''));
@@ -932,6 +960,7 @@ function render(){
   if(p[0]==='g') vistaGrupo(p[1],parseInt(p[2]||'0',10));
   else if(p[0]==='f') vistaFicha(p[1],parseInt(p[2]||'0',10),p.slice(3).join('/'));
   else vistaInicio();
+  registrarVisita(p);
   window.scrollTo(0,0);
 }
 
