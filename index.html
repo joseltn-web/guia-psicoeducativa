@@ -130,7 +130,7 @@ h2.seccion{font-size:23px;margin:32px 0 14px;color:#4A2F8F;font-weight:900}
 .modal-caja.acerca h2{color:#4A2F8F}
 .modal-caja.acerca h3{font-size:16px;color:var(--terracota);margin:14px 0 4px;font-weight:900}
 .modal-caja.acerca p{margin-bottom:6px}
-.instalar{margin-top:30px;background:#fff;border-radius:20px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:var(--sombra);border-left:8px solid var(--turquesa-v)}
+.instalar{margin-top:22px;background:#fff;border-radius:20px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:var(--sombra);border-left:8px solid var(--turquesa-v)}
 .instalar[hidden]{display:none}
 .instalar-txt b{color:var(--turquesa);font-size:18px;font-weight:900}
 .instalar-txt p{color:var(--suave);font-size:15px;margin-top:2px}
@@ -842,16 +842,16 @@ function vistaInicio(){
   ponerBanner('inicio');
   navegacion(false);
   app.innerHTML=`
+   <div class="instalar" id="cajaInstalar" hidden>
+     <div class="instalar-txt"><b>Instala la guía</b><p id="txtInstalar">Tenla siempre a mano en tu teléfono o computadora, como una aplicación.</p></div>
+     <button class="btn-instalar" id="btnInstalar" onclick="instalar()">Instalar</button>
+   </div>
    <p class="intro">Información clara y sencilla sobre los problemas emocionales y de conducta más frecuentes en cada etapa de la vida, y sobre cuándo es momento de acudir a un profesional de la salud mental.</p>
    <div class="ayuda-inicio"><p>¿Tú o alguien cercano corre peligro?</p><button class="btn-ayuda" onclick="abrirAyuda()">Ayuda inmediata</button></div>
    <h2 class="seccion">Por edad</h2>
    <div class="grid">${POR_EDAD.map(casilla).join('')}</div>
    <h2 class="seccion">Por situación de vida</h2>
    <div class="grid">${POR_SITUACION.map(casilla).join('')}</div>
-   <div class="instalar" id="cajaInstalar" hidden>
-     <div class="instalar-txt"><b>Instala la guía</b><p id="txtInstalar">Tenla siempre a mano en tu teléfono o computadora, como una aplicación.</p></div>
-     <button class="btn-instalar" id="btnInstalar" onclick="instalar()">Instalar</button>
-   </div>
    <div class="nota-inicio">Esta guía es de carácter psicoeducativo y complementa la atención profesional. Está diseñada para informar y orientar; no está destinada al diagnóstico ni al tratamiento.</div>
    <div class="pie-inicio">
      <button class="btn-acerca" onclick="abrirAcerca()">Acerca de la guía</button>
