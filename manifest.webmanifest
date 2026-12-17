@@ -1,0 +1,15 @@
+{
+  "name": "Guía psicoeducativa para cada etapa de la vida",
+  "short_name": "Guía psicoeducativa",
+  "description": "Información clara y sencilla sobre los problemas emocionales y de conducta más frecuentes en cada etapa de la vida.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF9EF",
+  "theme_color": "#7B4FC0",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
